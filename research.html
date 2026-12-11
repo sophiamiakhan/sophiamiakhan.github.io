@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research — Vitamin C in Yarrowia</title>
+<meta name="claude:search" content="Research page describing Sophia Khan's Church Lab project engineering a vitamin C biosynthesis pathway into the yeast Yarrowia lipolytica for closed-loop space food systems. Covers the rocket equation problem, growth on electrolytic acetate and processed waste, Golden Gate plasmid assembly with strong, medium and weak promoters, and mass spectrometry confirmation. Includes earlier bioprinting research in Berlin. Illustrated with pathway diagrams, plasmid maps and lab photographs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html">Sophia <span>Khan</span></a>
+    <nav aria-label="Main">
+      <ul class="nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="research.html" aria-current="page">Research</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="coursework.html">Coursework</a></li>
+        <li><a href="rotc.html">ROTC</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <div class="pagehead">
+    <p class="eyebrow">Church Lab · Wyss Institute · Summer 2026</p>
+    <h1>Metabolic engineering of a vitamin C pathway in <em>Yarrowia lipolytica</em></h1>
+    <p class="lede">Missions are getting longer, but food shelf life is not. I spent the summer asking whether a yeast that can grow on a spacecraft's waste streams could also be engineered to make the nutrients that stored food loses.</p>
+  </div>
+
+  <section>
+    <div class="sectionhead"><h2>The problem</h2></div>
+    <div class="figrow c2" style="margin-top:0;align-items:start">
+      <div class="prose">
+        <p>Every kilogram of food on a multi-year mission requires fuel and structural mass to carry it, and that cost compounds — the tyranny of the rocket equation. Pre-packaged supplies for a three-year mission become prohibitively heavy, and packaged food has a shelf life of roughly eighteen months against missions that run longer than that.</p>
+        <p>Bioregenerative life support systems already exist, but the ones built around plants grow slowly and convert light inefficiently. Microbes are a faster, denser option: they are already nutritious, they start from small volumes, and synthetic biology gives us a way to improve both their nutrition and their palatability.</p>
+        <p>The remaining question is what to grow them on. Carbon can come from electrolytically produced acetate rather than from crew respiration alone, and processed fecal waste supplies nitrogen and phosphates. Earlier screening in the lab tested which FDA-approved food microbes grew best on electrolytic acetate. <em>Yarrowia</em> grew well and was missing comparatively few nutrients — but it was missing some, and vitamin C was one of them.</p>
+      </div>
+      <figure class="fig contain">
+        <img src="img/loop.jpg" alt="Closed-loop diagram: crew carbon dioxide and waste feed an electrolyser and waste processor, which supply acetate and nutrients to a microbial fermenter producing food and oxygen.">
+        <figcaption>The closed loop the project sits inside. Waste and CO<sub>2</sub> become acetate and nutrients; the fermenter returns food and oxygen.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="sectionhead">
+      <h2>Growing on the waste stream</h2>
+      <p class="lede">Before the pathway work, part of the group tested growth on processed waste — including validating heat treatment of fecal samples at a range of temperatures.</p>
+    </div>
+    <div class="figrow c2">
+      <figure class="fig">
+        <img src="img/plate.jpg" alt="Agar plates photographed from above, one streaked down the center with growth.">
+        <figcaption>Growth on agar from processed fecal waste.</figcaption>
+      </figure>
+      <figure class="fig">
+        <img src="img/feces.jpg" alt="A glass dish of processed fecal sample material on a lab bench beside sample tubes in a rack.">
+        <figcaption>Sample preparation at the bench.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="sectionhead">
+      <h2>Building the skills first</h2>
+    </div>
+    <div class="figrow c2" style="margin-top:0;align-items:start">
+      <div class="prose">
+        <p>Before starting my own project I learned to clone on a Cas9 and GFP project with Allison Flores. The goal was to move Cas9 ahead of the mGreenLantern gene so that fluorescence would quantify Cas9 expression accurately — Cas9→GFP rather than GFP→Cas9 — as groundwork for testing whether Cas9 variants edit differently from wild type in <em>E. coli</em>.</p>
+        <p>The workflow became my toolkit for everything after it: design primers to remove both genes by PCR, DpnI digest to degrade the starting plasmid, run an E-gel to confirm fragment sizes, clean up with magnetic beads, nanodrop and compute molar ratios for a Gibson/HiFi reaction with 5′ tails carrying complementary ends, transform into chemically competent <em>E. coli</em>, plate on LB agar with kanamycin, and send colonies for sequencing.</p>
+      </div>
+      <figure class="fig">
+        <img src="img/bench.jpg" alt="A laboratory bench with pipettes, pink and red tube racks, reagent bottles and a notebook.">
+        <figcaption>The bench where most of the summer happened.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="sectionhead">
+      <h2>Designing the pathway</h2>
+      <p class="lede">Three new genes added to <em>Yarrowia</em>'s native metabolism, taking D-glucose through GDP-D-mannose and L-galactose to L-ascorbic acid.</p>
+    </div>
+    <div class="figrow c2 contain">
+      <figure class="fig contain">
+        <img src="img/pathway.jpg" alt="Vertical metabolic pathway diagram from D-glucose through mannose and galactose intermediates to L-ascorbic acid, with enzyme names labeled at each step.">
+        <figcaption>The vitamin C pathway as designed: enzymes labeled at each step, products in black. The three heterologous genes are GDP-mannose 3,5-epimerase, GDP-L-galactose phosphorylase and L-galactose-1-phosphate phosphatase.</figcaption>
+      </figure>
+      <figure class="fig contain">
+        <img src="img/plasmid.jpg" alt="Circular plasmid map annotated with the three inserted genes, overhangs, ampicillin resistance marker and restriction sites.">
+        <figcaption>Plasmid map built in Benchling, showing the three gene cassettes and their Golden Gate overhangs.</figcaption>
+      </figure>
+    </div>
+    <div class="prose" style="margin-top:28px">
+      <p>I read through the literature to select the genes, then used an established modular Golden Gate toolkit for <em>Yarrowia</em> to assemble them, building several versions with strong, medium and weak promoter combinations so that expression levels could be compared rather than guessed. An RFP dropout in the backbone made selection visual: colonies that took up the cassette turned white, red ones were negative, and only the white colonies went out for sequencing.</p>
+      <p>From there the workflow was linear — assemble, transform into <em>E. coli</em>, sequence, miniprep the correct colonies, grow overnight cultures, transform into <em>Yarrowia</em>, confirm integration, and check for product by mass spectrometry. The construct that carried through was pTL14.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sectionhead"><h2>Result</h2></div>
+    <figure class="fig contain">
+      <img src="img/massspec.jpg" alt="Three stacked mass spectrometry chromatograms: engineered Yarrowia with a peak at 1.056 minutes, pure vitamin C with a peak at the same retention time, and wild type with a peak at 1.022 minutes.">
+      <figcaption>Mass spectrometry of engineered <em>Y. lipolytica</em> (top), pure vitamin C (middle) and wild type (bottom). The engineered strain shows a peak at the retention time of the ascorbic acid standard that the wild type does not.</figcaption>
+    </figure>
+    <div class="prose" style="margin-top:28px">
+      <p>What I learned was not only technical. Sterility practice and proper use of the equipment I expected; what I did not expect was how little science respects a schedule. Work I was sure would take a week routinely took longer, and planning around that turned out to be a skill of its own.</p>
+      <p><strong>Where it goes next:</strong> repeating these steps for the remaining missing nutrients, and testing growth on fecal waste processed at a range of temperatures — closing more of the loop one nutrient at a time.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sectionhead">
+      <h2>Earlier research</h2>
+    </div>
+    <div class="entry">
+      <div class="entry-head">
+        <h3>Berlin Institute of Health / Charité</h3>
+        <span class="when">June–August 2025</span>
+      </div>
+      <p class="where">Research Intern, Engineering Regenerative Therapies — Prof. Georg Duda</p>
+      <ul>
+        <li>3D bioprinting for breast reconstruction: cultured adipose-derived stem cells in GelMA hydrogels and optimized cell density.</li>
+        <li>Passaged cells, measured viability by live/dead staining and confocal microscopy, and developed adipogenic differentiation protocols.</li>
+        <li>Ran immunofluorescence staining on GelMA sections for nuclear, collagen, smooth muscle and fibroblast markers, then analyzed morphology and protein expression by fluorescence microscopy.</li>
+        <li>Presented findings weekly to more than fifteen researchers across biomechanics, tissue engineering and clinical translation.</li>
+      </ul>
+    </div>
+    <div class="entry">
+      <div class="entry-head">
+        <h3>Berlin Institute of Health</h3>
+        <span class="when">Summer 2023</span>
+      </div>
+      <p class="where">Research Intern, Computational Medicine — Prof. Claudia Langenberg</p>
+      <ul>
+        <li>Used R to develop a gene-network model examining relationships associated with Alzheimer's disease.</li>
+      </ul>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footlinks">
+      <a href="mailto:sophiakhan@college.harvard.edu">sophiakhan@college.harvard.edu</a>
+      <a href="https://github.com/sophiamiakhan">GitHub</a>
+      <a href="resume.html">Resume</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <p class="footnote">© 2026 Sophia Khan · Cambridge, Massachusetts</p>
+  </div>
+</footer>
+
+</body>
+</html>

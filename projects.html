@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projects — Sophia Khan</title>
+<meta name="claude:search" content="Engineering projects by Sophia Khan: Mise, a food priming device designed to sustain voluntary food intake on long-duration space missions; a resonant wireless power transfer system with PI output-voltage regulation built for ECE 155; and SequeSat, a 6U CubeSat concept for autonomous biological monitoring in low Earth orbit. Each project includes process figures, renderings, hardware photographs and honest results.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html">Sophia <span>Khan</span></a>
+    <nav aria-label="Main">
+      <ul class="nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="projects.html" aria-current="page">Projects</a></li>
+        <li><a href="coursework.html">Coursework</a></li>
+        <li><a href="rotc.html">ROTC</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <div class="pagehead">
+    <p class="eyebrow">Projects</p>
+    <h1>Engineering projects</h1>
+    <p class="lede">A design project built on expert interviews, a control system built on a breadboard, and a mission concept built on a mass budget.</p>
+  </div>
+
+  <!-- ============ MISE ============ -->
+  <article class="project" id="mise">
+    <div class="project-head">
+      <div>
+        <p class="eyebrow">ES 55 · Fundamentals of Engineering Design · Fall 2026</p>
+        <h2>Mise: a food priming device for long-duration missions</h2>
+        <p class="lede" style="margin-top:14px">A way to increase the perceived flavor and reward of existing space food, so that voluntary intake is sustained with minimal change to the food system's mass or menu.</p>
+      </div>
+      <dl class="meta">
+        <div><dt>Role</dt><dd>Individual final project</dd></div>
+        <div><dt>Interviews</dt><dd>5 experts</dd></div>
+        <div><dt>Pain points</dt><dd>24 catalogued</dd></div>
+        <div><dt>Concepts</dt><dd>187 → 54 → 10 → 5</dd></div>
+      </dl>
+    </div>
+
+    <div class="prose">
+      <p>NASA's Human System Risk Board rates food and nutrition as a 5×5 red risk for Mars-class missions. The evidence is not that there are too few calories aboard — it is that crews do not eat what they are given. A quarter of ISS crew between 2000 and 2024 lost more than five percent of body mass in flight, forty percent were dehydrated, and crews are routinely required to eat food past its best-by date. That makes it a behavioral and sensory problem before it is a nutritional one, which makes it a design problem.</p>
+    </div>
+
+    <div class="figrow c2">
+      <figure class="fig contain">
+        <img src="img/mise-cld.jpg" alt="Causal loop diagram of long-duration spaceflight food intake, with food intake and crew performance at the center and arrows from menu fatigue, acceptability, mood, fatigue and mass budget.">
+        <figcaption>Causal loop diagram with food intake as the primary node. Nearly every secondary element in the system enters the core loop through it.</figcaption>
+      </figure>
+      <figure class="fig contain">
+        <img src="img/mise-map.jpg" alt="Grid of small labeled cards grouped under sensory channels and mealtime context headings, representing a large concept generation exercise.">
+        <figcaption>Concept generation across sensory channels and mealtime context, cut from 187 ideas down to 54.</figcaption>
+      </figure>
+    </div>
+
+    <div class="prose" style="margin-top:30px">
+      <p>I interviewed five people who have lived with this risk: Dr. Erik Antonsen, emergency physician and former NASA flight surgeon who leads NASA's causal-diagramming work on human system risk; Rebekah Reed, former chief of NASA's Space and Occupational Medicine Branch; Shahreen Reza, founder and CEO of Astreas, whose space food has flown on the ISS and on Artemis II; Vickie Kloeris, former manager of NASA's Space Food Systems Laboratory; and Dr. Scott Parazynski, physician and former NASA astronaut with five Shuttle flights.</p>
+      <p>Dr. Antonsen told me to look for the node that trickles down — to get the most out of a single intervention. On my map that node is <strong>perceived flavor intensity</strong>. It sits between acceptability and intake, it is pushed down by nasal congestion and by isolation and confinement, and it is pushed up by the eating environment. Intervening there leaves the food, its mass and the certified menu untouched, which avoids the mass and crew-time penalties that every other branch of the map incurs.</p>
+    </div>
+
+    <h3 style="margin-top:34px">Screening five concepts</h3>
+    <figure class="fig contain" style="margin-top:16px">
+      <img src="img/mise-score.jpg" alt="Weighted scoring matrix comparing five concepts against criteria including perceived flavor gain, mealtime reward, added mass, crew time and testability; the food priming station scores 4.20 and ranks first.">
+      <figcaption>Weighted scoring of the five recoupled concepts. M1, the food priming station, ranked first at 4.20, ahead of the sensory headset at 4.10.</figcaption>
+    </figure>
+
+    <div class="figrow c2" style="margin-top:30px">
+      <figure class="fig contain">
+        <img src="img/mise-m1.jpg" alt="Rendering of the Mise food priming station installed in a space station galley, labeled with display, speaker, barcode scanner, enclosure depth and mounting to an existing utility rail.">
+        <figcaption>M1, the winning concept: a ruggedized display, speaker and barcode reader mounted on an existing galley rail beside the food warmer. Rendering generated from my sketches.</figcaption>
+      </figure>
+      <figure class="fig contain">
+        <img src="img/mise-m2.jpg" alt="Rendering of a bone-conduction sensory headset with a jaw-mounted contact microphone, shown worn by a crew member eating in a galley.">
+        <figcaption>M2, the runner-up: a bone-conduction headset with crunch and sonic-seasoning modes, with an active listening mode so crew can still talk at the table.</figcaption>
+      </figure>
+    </div>
+
+    <div class="prose" style="margin-top:30px">
+      <h3>How Mise works</h3>
+      <p>The name comes from <em>mise en place</em> — everything in its place, the preparation done before the cooking starts. Mise does the same thing for the diner rather than the cook: it prepares the brain for what it is about to eat.</p>
+      <p>The device scans the barcode already printed on the food pouch and plays the matched scene while the pouch heats. For a steak and mashed potatoes, that is the steak searing in an iron skillet, the grinder over the top, the potatoes being mashed in a metal bowl — the sounds and the sight of the dish being made on Earth. A timer runs alongside it, because Vickie Kloeris noted that crew often do not heat food long enough and end up eating it lukewarm, which guarantees it tastes bad. An optional private voice message from family can play with the scene.</p>
+      <p>The evidence base is terrestrial but direct. Charles Spence's work shows expectation and plating raising rated flavor by ten to twenty-one percent, and matched soundscapes shifting perceived flavor — diners rated oysters more highly to the sound of the sea than to the sound of a barn. Astreas replicated sonic seasoning with their own product: the same food, different music, and tasters reported different flavors. RMIT's virtual-reality work shows confinement and emotional state altering aroma perception independently of physiology.</p>
+    </div>
+
+    <figure class="fig contain" style="margin-top:26px">
+      <img src="img/mise-story.jpg" alt="Four-panel storyboard showing pouch selection and scanning, priming initiation while the food warms, a family voice message, and the final priming before the meal.">
+      <figcaption>Operational sequence: scan at ten minutes, scene and warming timer, private message at seven minutes, final priming before the first bite.</figcaption>
+    </figure>
+
+    <div class="prose" style="margin-top:30px">
+      <h3>What the experts pushed back on</h3>
+      <ul>
+        <li>Crew do not all eat the same dish at the same time, so a shared display cannot show one meal to everyone (Kloeris).</li>
+        <li>A conduction warmer already exists and clamps beside the oven — the timer has to work with that hardware, not replace it (Kloeris).</li>
+        <li>Scale beyond astronauts: military MREs, Antarctic research stations, anywhere people eat in isolation (Parazynski).</li>
+        <li>Consider an olfactory channel, perhaps limited to each crew member's favorite dishes (Parazynski).</li>
+      </ul>
+      <h3>Proving it before building it</h3>
+      <p>The claim to test first is the cheapest one: does priming actually raise perceived flavor? Before any electronics, I would run volunteers through the same burger with and without a prep video, rated on NASA's nine-point hedonic scale. If it moves ratings, repeat it over five days of the same item to test the menu-fatigue claim — success is a flat hedonic rating across repeats in the primed condition while the unprimed condition declines. If it fails, split the channels and test image, sound and message separately to find which one carries the effect.</p>
+      <p>Only after that does the project earn hardware: looks-like in foam core to settle size and scanner placement, works-like as a Wizard-of-Oz setup with someone offscreen triggering the media, then feels-like with a real heated pouch. After those three, a working tablet build — and then the custom low-power LED panel, using the pixel driver architecture I designed in ECE 152 this semester.</p>
+      <p class="small"><strong>Honest risks:</strong> novelty may fade after the first week; audio in a shared galley may annoy crewmates, which argues for a Bluetooth option; and family messages may read as distance rather than comfort, so they have to be switchable while keeping the rest of the scene.</p>
+    </div>
+  </article>
+
+  <!-- ============ WPT ============ -->
+  <article class="project" id="wpt">
+    <div class="project-head">
+      <div>
+        <p class="eyebrow">ECE 155 · Systems and Control · Fall 2026</p>
+        <h2>Where coils won't foil: output voltage regulation for wireless power transfer</h2>
+        <p class="lede" style="margin-top:14px">An integrated resonant wireless power platform whose receiver voltage is held by feedback while the coils move apart.</p>
+      </div>
+      <dl class="meta">
+        <div><dt>Team</dt><dd>Four-person team</dd></div>
+        <div><dt>My role</dt><dd>Circuit design, physics calculations, inductor construction and measurement, transmitter assembly, report</dd></div>
+        <div><dt>Inverter</dt><dd>100 kHz, full bridge</dd></div>
+        <div><dt>Control</dt><dd>Discrete PI, 20 ms</dd></div>
+      </dl>
+    </div>
+
+    <div class="prose">
+      <p>In an inductive system the voltage available at the receiver depends on how well the two coils couple, and coupling changes with separation, lateral offset and angle. A fixed transmitter command cannot compensate for that; a feedback controller can. That makes wireless power a natural plant for a control course.</p>
+      <p>The power path runs bench supply → buck converter → full-bridge inverter at a fixed 100 kHz → primary resonant coil → secondary coil → Schottky bridge rectifier and output capacitor → resistive load. The buck duty cycle is the control input. The disturbances are the coil geometry.</p>
+    </div>
+
+    <div class="figrow c2">
+      <figure class="fig">
+        <img src="img/wpt-hw.jpg" alt="Annotated photograph of breadboarded wireless power hardware with receiver, both inductors, transmitter circuitry and control system labeled in handwriting.">
+        <figcaption>The integrated assembly: transmitter power stage, both resonant coils, receiver rectifier and load, and the two-Arduino control system.</figcaption>
+      </figure>
+      <figure class="fig">
+        <img src="img/wpt-scope.jpg" alt="Oscilloscope displaying the waveform measured across the secondary inductor.">
+        <figcaption>Waveform across the secondary inductor during testing.</figcaption>
+      </figure>
+    </div>
+
+    <div class="prose" style="margin-top:30px">
+      <h3>The feedback path</h3>
+      <p>Two Arduino Nanos split the job. On the receiver, a 30 kΩ / 10 kΩ divider scales the load voltage by four, a 5.1 V Zener protects the ADC input and a 0.1 µF capacitor filters switching noise; sixteen samples are averaged against the ripple. Every 10 ms the receiver sends the measurement in millivolts as a checksummed four-byte packet over a wired 19,200-baud serial link, and packets that fail the checksum are discarded. The transmitter runs the PI update every 20 ms, so a fresh sample is always available between control steps.</p>
+      <p>The controller uses K<sub>p</sub> = 0.01 duty/V and K<sub>i</sub> = 0.5 duty/(V·s) with conditional-integration anti-windup: at the upper duty limit the integral only updates when the error is negative, at the lower limit only when it is positive. Safety supervision disables all three gate drivers and stops both timers if the output exceeds 9 V, if the receiver reports ADC saturation, or if no valid packet arrives for 200 ms.</p>
+      <p>My own work on the team was the circuit design and the supporting physics, winding and measuring the inductors, helping assemble the transmitter, and preparing the report. The final coils measured approximately 18 µH paired with 133 nF and 19 µH paired with 147 nF at 100 kHz — notably different from the 25.4 µH we had measured earlier at 1 kHz, which was a useful lesson in measuring components at the frequency they will actually run at.</p>
+    </div>
+
+    <div class="figrow c2" style="margin-top:30px">
+      <figure class="fig">
+        <img src="img/wpt-far.jpg" alt="Oscilloscope trace showing a smaller received waveform with the coils farther apart.">
+        <figcaption>Coils farther apart: smaller received waveform.</figcaption>
+      </figure>
+      <figure class="fig">
+        <img src="img/wpt-near.jpg" alt="Oscilloscope trace showing a larger received waveform with the coils closer together.">
+        <figcaption>Coils closer together: larger received waveform.</figcaption>
+      </figure>
+    </div>
+
+    <div class="prose" style="margin-top:30px">
+      <h3>What we proved, and what we did not</h3>
+      <p>The distance captures are the clearest physical evidence we have: the received secondary waveform is visibly larger at close spacing and smaller at greater separation, exactly as the coupling-dependent plant gain predicts. That confirms the coils are coupled and justifies treating separation as the disturbance in the control design.</p>
+      <p>What the data does not establish is that the final 1.3 V reference was held inside its ±10% band (1.17–1.43 V) through those movements. An earlier integrated test recorded about 0.75 V at the load against a 5 V reference with the PI command already at its upper duty limit — a real result, but an actuator-authority limit under a reference we later changed, not a measurement at 1.3 V. We did not capture a complete time-series log at the final reference, so regulation error and recovery time are not quantified. A PI controller cannot compensate for arbitrarily weak coupling once duty or current saturates, and saying so is more useful than claiming a number the logs do not support.</p>
+    </div>
+  </article>
+
+  <!-- ============ SEQUESAT ============ -->
+  <article class="project" id="sequesat">
+    <div class="project-head">
+      <div>
+        <p class="eyebrow">ESE 160 · Space Science and Engineering · Spring 2026</p>
+        <h2>SequeSat: autonomous biological monitoring CubeSat</h2>
+        <p class="lede" style="margin-top:14px">A 6U mission concept that cultures microbes in orbit and sequences them without a human in the loop.</p>
+      </div>
+      <dl class="meta">
+        <div><dt>Team</dt><dd>Two-person</dd></div>
+        <div><dt>Form factor</dt><dd>6U, 10 kg</dd></div>
+        <div><dt>Duration</dt><dd>Six months, LEO</dd></div>
+      </dl>
+    </div>
+    <div class="prose">
+      <p>SequeSat integrates microbial culture, fluorescence imaging and nanopore DNA sequencing into a single 6U CubeSat for autonomous biological monitoring in low Earth orbit. My partner and I co-developed the mission concept and co-authored the subsystem analyses along with the mass, power and data budgets that had to close inside 6U and 10 kg for a six-month mission.</p>
+      <p>It is the project where the two halves of my interests first met: the payload is biology, but whether the mission is possible at all is a question about power, thermal margin and downlink bandwidth.</p>
+    </div>
+  </article>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footlinks">
+      <a href="mailto:sophiakhan@college.harvard.edu">sophiakhan@college.harvard.edu</a>
+      <a href="https://github.com/sophiamiakhan">GitHub</a>
+      <a href="resume.html">Resume</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <p class="footnote">© 2026 Sophia Khan · Cambridge, Massachusetts</p>
+  </div>
+</footer>
+
+</body>
+</html>

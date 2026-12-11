@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coursework — Circuits &amp; Devices</title>
+<meta name="claude:search" content="Circuits coursework by Sophia Khan from ECE 152 at Harvard: a two-station AM radio designed and simulated in LTspice with logarithmic multipliers, AC coupling and cascaded filters, and a laboratory characterizing an addressable LED panel with an oscilloscope, including bit timing, color decoding and power measurements. Illustrated with simulation plots, schematics, bench photographs and a short video of a scrolling display.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html">Sophia <span>Khan</span></a>
+    <nav aria-label="Main">
+      <ul class="nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="coursework.html" aria-current="page">Coursework</a></li>
+        <li><a href="rotc.html">ROTC</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <div class="pagehead">
+    <p class="eyebrow">ECE 152 · Circuits, Devices and Transduction · Fall 2026</p>
+    <h1>Circuits coursework</h1>
+    <p class="lede">Two pieces of work from circuits this semester: an AM radio built out of logarithmic amplifiers in simulation, and a laboratory where I took an addressable LED panel apart with an oscilloscope until I knew exactly where every bit and every milliwatt went.</p>
+  </div>
+
+  <!-- ===== AM RADIO ===== -->
+  <section id="am">
+    <div class="sectionhead">
+      <h2>A two-station AM radio</h2>
+      <p class="lede">Modulate two audio signals onto two carriers, sum them onto one wire, and recover each one separately at the far end.</p>
+    </div>
+
+    <div class="prose">
+      <p>The first station puts 20 kHz audio on a 500 kHz carrier, which is a 50 µs envelope period riding a 2 µs carrier period; the second puts 10 kHz audio on a 1500 kHz carrier. Over a 200 µs window the first signal completes four envelope periods and the second completes two — lower-frequency audio information encoded into a much higher-frequency carrier.</p>
+    </div>
+
+    <div class="figrow c2">
+      <figure class="fig contain">
+        <img src="img/am-tx-sch.jpg" alt="LTspice schematic of one AM transmitter stage built from operational amplifiers, showing logarithmic and exponential sub-circuits feeding a summing stage.">
+        <figcaption>One transmitter channel: log circuits, a summing stage and an exponential circuit forming an analog multiplier.</figcaption>
+      </figure>
+      <figure class="fig contain">
+        <img src="img/am-tx-wave.jpg" alt="Three stacked LTspice traces: a red audio sine wave, a blue carrier, and a green amplitude-modulated output.">
+        <figcaption>Buffered audio (red), buffered carrier (blue) and the modulated output (green).</figcaption>
+      </figure>
+    </div>
+
+    <div class="prose" style="margin-top:30px">
+      <h3>Multiplying with logarithms</h3>
+      <p>The multiplier uses the identity <em>AB</em> = e<sup>ln A + ln B</sup>. Two natural-log circuits produce −V<sub>T</sub> ln(V<sub>in</sub>/R<sub>i</sub>I<sub>s</sub>) for each input, a bias term cancels the scaling constant, an inverting summer adds them, and an exponential stage takes the antilog so that V<sub>out</sub> = V<sub>in1</sub>·V<sub>in2</sub>. Because the log circuit only accepts positive inputs, each signal first passes through an AC-coupling stage that strips its original DC offset and re-centers it on a controlled 0.75 V bias, set by a 30 kΩ / 10 kΩ divider from a 3 V rail with a 100 µF capacitor. That puts the high-pass corner at 0.212 Hz, far below any signal of interest, so the AC content passes essentially untouched while the DC offset is replaced.</p>
+    </div>
+
+    <div class="figrow c2" style="margin-top:28px">
+      <figure class="fig contain">
+        <img src="img/am-two-sch.jpg" alt="LTspice schematic showing two complete transmitter channels whose outputs feed a common summing amplifier.">
+        <figcaption>Both channels summed onto one line. Adding stations means duplicating a transmitter and assigning it a new carrier.</figcaption>
+      </figure>
+      <figure class="fig contain">
+        <img src="img/am-combined.jpg" alt="Three stacked traces: the first AM signal in red, the second in blue, and their combined sum in green.">
+        <figcaption>Station one (red), station two (blue) and the combined signal on the wire (green).</figcaption>
+      </figure>
+    </div>
+
+    <div class="prose" style="margin-top:30px">
+      <h3>Pulling the stations back apart</h3>
+      <p>First-order filters are not selective enough to separate carriers this close: each leaves about 31.6% of the unwanted signal's amplitude, roughly −10 dB. Cascading three stages with voltage followers between them multiplies the individual gains and steepens the roll-off to −60 dB per decade, taking the unwanted carrier down to −30 dB — but it also costs −9.03 dB at the corner frequency itself, because each stage contributes −3.01 dB where the straight-line approximation promises 0 dB. An RLC stage tuned to the same frequency with a gain of 1.414 (+3.01 dB) compensates exactly, bringing the total passband gain back to 0 dB.</p>
+    </div>
+
+    <div class="figrow c2" style="margin-top:28px">
+      <figure class="fig contain">
+        <img src="img/am-rx-sch.jpg" alt="LTspice schematic of the receiver, with an RLC low-pass chain in the upper path and an RLC high-pass chain in the lower path, each followed by a voltage follower and an RC stage.">
+        <figcaption>The receiver: a compensated low-pass chain for the 500 kHz station, a compensated high-pass chain for the 1500 kHz station.</figcaption>
+      </figure>
+      <figure class="fig contain">
+        <img src="img/am-bode.jpg" alt="Bode magnitude and phase plot with cursor readouts for the low-pass and high-pass filter outputs.">
+        <figcaption>Both filters measured with cursors — far greater attenuation of the unwanted carrier than a first-order design, with relatively flat passbands near each carrier.</figcaption>
+      </figure>
+    </div>
+
+    <figure class="fig contain" style="margin-top:28px">
+      <img src="img/am-recover.jpg" alt="Three stacked traces: the combined received signal in red, the low-pass filter output in green showing four envelope periods, and the high-pass output in blue showing two.">
+      <figcaption>The result. The received signal (red) separates into the 500 kHz station with four envelope periods (green) and the 1500 kHz station with two (blue). Both AM signals recovered.</figcaption>
+    </figure>
+
+    <div class="prose" style="margin-top:26px">
+      <p class="small">The architecture scales — duplicate a transmitter, assign a carrier, add an input to the summer — but every added station tightens the frequency spacing needed to keep sidebands from overlapping, and band-pass filters centered on each carrier would serve the receiver better than the low-pass/high-pass pair. Designing the receiver is harder than designing the transmitter.</p>
+    </div>
+  </section>
+
+  <!-- ===== LED PANEL ===== -->
+  <section id="led">
+    <div class="sectionhead">
+      <h2>Characterizing an addressable LED panel</h2>
+      <p class="lede">An 8×32 panel, a Raspberry Pi, a bench supply and a scope — finding out where the bits, the time and the power actually go.</p>
+    </div>
+
+    <div class="figrow c2" style="margin-top:0">
+      <figure class="fig">
+        <img src="img/led-trippy.jpg" alt="An 8 by 32 addressable LED panel lit in blue, purple and pink on a lab desk beside oscilloscope probes.">
+        <figcaption>All 256 pixels working.</figcaption>
+      </figure>
+      <figure class="fig">
+        <img src="img/led-supply.jpg" alt="Bench power supply display showing 5.002 volts and a current reading, with probe leads connected.">
+        <figcaption>At 5 V the panel draws about 128 mA with every LED dark, and 0.349 A once it is lit.</figcaption>
+      </figure>
+    </div>
+
+    <div class="prose" style="margin-top:30px">
+      <p>The panel is 8 × 32 = 256 pixels with three LEDs each, so 768 LEDs. With nothing illuminated it still pulls 128 mA, which works out to 0.167 mA per LED — and since none of them are on, that current is going to the control and driver electronics inside each pixel rather than to the LEDs themselves. That one measurement reframes the whole device: a pixel is a small circuit that happens to have LEDs attached.</p>
+      <h3>Decoding the protocol</h3>
+      <p>Each pixel takes 24 bits, eight per color, sent in GRB order: bits 1–8 green, 9–16 red, 17–24 blue. Driving a single pixel to each color and reading the data line on the scope makes the encoding legible. Magenta, for example, is red and blue with no green — green 00000000, red 00010011, blue 00010011, or 0, 19 and 19 in decimal.</p>
+      <p>At 800 kHz each bit lasts 1.25 µs, so one pixel takes 24 × 1.25 = 30 µs and the full panel takes 256 × 30 µs = 7.68 ms to program, excluding reset and latch time. Chaining panels by wiring one DOUT to the next DIN works because each pixel consumes its own 24 bits and passes the rest along — but the programming time and the current both scale with the number of pixels, which is also why the 5 V comes from the bench supply rather than the Pi's 5 V pin. Powering a panel this size from the Pi would cause voltage droop, unstable operation and exceed its power budget.</p>
+    </div>
+
+    <div class="figrow c3" style="margin-top:28px">
+      <figure class="fig">
+        <img src="img/led-scope.jpg" alt="Oscilloscope screen showing a train of digital pulses captured in single-trigger mode.">
+        <figcaption>The data line captured in single-trigger mode — 48 pulses for two pixels.</figcaption>
+      </figure>
+      <figure class="fig">
+        <img src="img/led-colors.jpg" alt="LED panel divided into four horizontal bands of blue, cyan, magenta and yellow, held beside a laptop.">
+        <figcaption>The quarter-screen power test: yellow, magenta, cyan and blue.</figcaption>
+      </figure>
+      <figure class="fig">
+        <img src="img/led-magenta.jpg" alt="LED panel displaying a magenta pattern on a bench next to probes.">
+        <figcaption>Single-color full-screen measurement.</figcaption>
+      </figure>
+    </div>
+
+    <div class="prose" style="margin-top:30px">
+      <h3>Predicting the power, then checking it</h3>
+      <p>Measuring full-screen red, green and blue and subtracting the 0.640 W baseline gives the per-LED cost: 4.520 mW red, 4.047 mW green, 4.262 mW blue. A screen that is one quarter yellow, one quarter magenta, one quarter cyan and one quarter blue lights 128 red, 128 green and 192 blue LEDs, so the predicted total is 0.640 + 0.553 + 0.518 + 0.818 ≈ <strong>2.529 W</strong>.</p>
+      <p>Measured: <strong>2.521 W</strong>. Eight milliwatts apart, from a model built out of three measurements and some arithmetic.</p>
+    </div>
+
+    <div class="figrow c2" style="margin-top:28px">
+      <figure class="fig">
+        <video src="img/led-scroll.mp4" poster="img/led-poster.jpg" controls muted loop playsinline preload="metadata" aria-label="Video of the LED panel scrolling a name in red, then yellow, then blue."></video>
+        <figcaption>Scrolling my name across the panel by editing the bitmap source and re-running the program.</figcaption>
+      </figure>
+      <figure class="fig">
+        <img src="img/led-rainbow.jpg" alt="LED panel displaying scrolling letters in rainbow colors, held on a lap beside a laptop.">
+        <figcaption>The same scroll routine running in full color.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="sectionhead"><h2>Other relevant coursework</h2></div>
+    <div class="prose">
+      <ul>
+        <li><strong>Systems and Control</strong> — state-space modeling, feedback design and discrete controllers. See the <a href="projects.html#wpt">wireless power project</a>.</li>
+        <li><strong>Fundamentals of Engineering Design</strong> — needs finding, concept generation and screening. See <a href="projects.html#mise">Mise</a>.</li>
+        <li><strong>Space Science and Engineering</strong> — orbital mechanics and spacecraft subsystems. See <a href="projects.html#sequesat">SequeSat</a>.</li>
+        <li><strong>Linear Algebra and Differential Equations; Electromagnetism</strong> — the mathematics underneath all of the above.</li>
+      </ul>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footlinks">
+      <a href="mailto:sophiakhan@college.harvard.edu">sophiakhan@college.harvard.edu</a>
+      <a href="https://github.com/sophiamiakhan">GitHub</a>
+      <a href="resume.html">Resume</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <p class="footnote">© 2026 Sophia Khan · Cambridge, Massachusetts</p>
+  </div>
+</footer>
+
+</body>
+</html>
