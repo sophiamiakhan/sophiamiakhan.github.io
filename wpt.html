@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where coils won't foil: output voltage regulation for wireless power transfer — Sophia Khan</title>
+<meta name="claude:search" content="Project page for a resonant wireless power transfer system built by Sophia Khan's four-person team in Harvard's ECE 155 systems and control course. It covers the power path from buck converter through a 100 kHz full-bridge inverter to coupled resonant coils, a discrete PI controller split across two Arduinos, coil measurements at frequency, oscilloscope evidence of coupling, and an honest account of what the data does and does not establish.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html">Sophia <span>Khan</span></a>
+    <nav aria-label="Main">
+      <ul class="nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="projects.html" aria-current="page">Projects</a></li>
+        <li><a href="coursework.html">Coursework</a></li>
+        <li><a href="rotc.html">ROTC</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <div class="pagehead">
+    <p class="small" style="margin-bottom:16px"><a href="projects.html">← All projects</a></p>
+    <div class="project-head" style="align-items:start;margin-bottom:0">
+      <div>
+        <p class="eyebrow">ECE 155 · Systems and Control · Fall 2026</p>
+        <h1>Where coils won't foil: output voltage regulation for wireless power transfer</h1>
+        <p class="lede" style="margin-top:18px">An integrated resonant wireless power platform whose receiver voltage is held by feedback while the coils move apart.</p>
+      </div>
+      <dl class="meta">
+        <div><dt>Team</dt><dd>Four-person team</dd></div>
+        <div><dt>My role</dt><dd>Circuit design, physics calculations, inductor construction and measurement, transmitter assembly, report</dd></div>
+        <div><dt>Inverter</dt><dd>100 kHz, full bridge</dd></div>
+        <div><dt>Control</dt><dd>Discrete PI, 20 ms</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <section style="border-top:0">
+
+
+    <div class="prose">
+      <p>In an inductive system the voltage available at the receiver depends on how well the two coils couple, and coupling changes with separation, lateral offset and angle. A fixed transmitter command cannot compensate for that; a feedback controller can. That makes wireless power a natural plant for a control course.</p>
+      <p>The power path runs bench supply → buck converter → full-bridge inverter at a fixed 100 kHz → primary resonant coil → secondary coil → Schottky bridge rectifier and output capacitor → resistive load. The buck duty cycle is the control input. The disturbances are the coil geometry.</p>
+    </div>
+
+    <div class="figrow c2">
+      <figure class="fig">
+        <img src="img/wpt-hw.jpg" alt="Annotated photograph of breadboarded wireless power hardware with receiver, both inductors, transmitter circuitry and control system labeled in handwriting.">
+        <figcaption>The integrated assembly: transmitter power stage, both resonant coils, receiver rectifier and load, and the two-Arduino control system.</figcaption>
+      </figure>
+      <figure class="fig">
+        <img src="img/wpt-scope.jpg" alt="Oscilloscope displaying the waveform measured across the secondary inductor.">
+        <figcaption>Waveform across the secondary inductor during testing.</figcaption>
+      </figure>
+    </div>
+
+    <div class="prose" style="margin-top:30px">
+      <h3>The feedback path</h3>
+      <p>Two Arduino Nanos split the job. On the receiver, a 30 kΩ / 10 kΩ divider scales the load voltage by four, a 5.1 V Zener protects the ADC input and a 0.1 µF capacitor filters switching noise; sixteen samples are averaged against the ripple. Every 10 ms the receiver sends the measurement in millivolts as a checksummed four-byte packet over a wired 19,200-baud serial link, and packets that fail the checksum are discarded. The transmitter runs the PI update every 20 ms, so a fresh sample is always available between control steps.</p>
+      <p>The controller uses K<sub>p</sub> = 0.01 duty/V and K<sub>i</sub> = 0.5 duty/(V·s) with conditional-integration anti-windup: at the upper duty limit the integral only updates when the error is negative, at the lower limit only when it is positive. Safety supervision disables all three gate drivers and stops both timers if the output exceeds 9 V, if the receiver reports ADC saturation, or if no valid packet arrives for 200 ms.</p>
+      <p>My own work on the team was the circuit design and the supporting physics, winding and measuring the inductors, helping assemble the transmitter, and preparing the report. The final coils measured approximately 18 µH paired with 133 nF and 19 µH paired with 147 nF at 100 kHz — notably different from the 25.4 µH we had measured earlier at 1 kHz, which was a useful lesson in measuring components at the frequency they will actually run at.</p>
+    </div>
+
+    <div class="figrow c2" style="margin-top:30px">
+      <figure class="fig">
+        <img src="img/wpt-far.jpg" alt="Oscilloscope trace showing a smaller received waveform with the coils farther apart.">
+        <figcaption>Coils farther apart: smaller received waveform.</figcaption>
+      </figure>
+      <figure class="fig">
+        <img src="img/wpt-near.jpg" alt="Oscilloscope trace showing a larger received waveform with the coils closer together.">
+        <figcaption>Coils closer together: larger received waveform.</figcaption>
+      </figure>
+    </div>
+
+    <div class="prose" style="margin-top:30px">
+      <h3>What we proved, and what we did not</h3>
+      <p>The distance captures are the clearest physical evidence we have: the received secondary waveform is visibly larger at close spacing and smaller at greater separation, exactly as the coupling-dependent plant gain predicts. That confirms the coils are coupled and justifies treating separation as the disturbance in the control design.</p>
+      <p>What the data does not establish is that the final 1.3 V reference was held inside its ±10% band (1.17–1.43 V) through those movements. An earlier integrated test recorded about 0.75 V at the load against a 5 V reference with the PI command already at its upper duty limit — a real result, but an actuator-authority limit under a reference we later changed, not a measurement at 1.3 V. We did not capture a complete time-series log at the final reference, so regulation error and recovery time are not quantified. A PI controller cannot compensate for arbitrarily weak coupling once duty or current saturates, and saying so is more useful than claiming a number the logs do not support.</p>
+    </div>
+  </section>
+
+  <section>
+    <p class="small">More projects: <a href="mise.html">Mise</a> · <a href="sequesat.html">SequeSat</a> · <a href="projects.html">All projects</a></p>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footlinks">
+      <a href="mailto:sophiakhan@college.harvard.edu">sophiakhan@college.harvard.edu</a>
+      <a href="resume.html">Resume</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <p class="footnote">© 2026 Sophia Khan · Cambridge, Massachusetts</p>
+  </div>
+</footer>
+
+</body>
+</html>

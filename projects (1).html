@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Projects — Sophia Khan</title>
+<meta name="claude:search" content="Index of Sophia Khan's engineering projects, each with its own page: Mise, a food priming device for long-duration space missions; a resonant wireless power transfer system with PI output-voltage regulation; and SequeSat, a 6U CubeSat for autonomous biological monitoring in low Earth orbit. Three large cards with a photograph and summary each.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>
+  .projlist{display:grid;gap:0}
+  .projlist > a{
+    display:grid;grid-template-columns:300px 1fr;gap:32px;align-items:start;
+    padding:34px 0;border-bottom:1px solid var(--line);text-decoration:none;
+  }
+  .projlist > a:first-child{padding-top:6px}
+  .projlist img{width:100%;aspect-ratio:4/3;object-fit:cover;border:1px solid var(--line);border-radius:3px}
+  .projlist h2{font-size:1.5rem;margin-bottom:10px}
+  .projlist p{color:var(--muted);margin:0 0 12px}
+  .projlist .go{font-size:.82rem;letter-spacing:.07em;text-transform:uppercase;color:var(--accent);font-weight:600}
+  .projlist > a:hover h2{color:var(--accent)}
+  .projlist > a:hover .go{text-decoration:underline}
+  @media (max-width:720px){.projlist > a{grid-template-columns:1fr;gap:18px}}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="index.html">Sophia <span>Khan</span></a>
+    <nav aria-label="Main">
+      <ul class="nav">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="projects.html" aria-current="page">Projects</a></li>
+        <li><a href="coursework.html">Coursework</a></li>
+        <li><a href="rotc.html">ROTC</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<div class="wrap">
+
+  <div class="pagehead">
+    <p class="eyebrow">Projects</p>
+    <h1>Engineering projects</h1>
+    <p class="lede">A design project built on expert interviews, a control system built on a breadboard, and a mission concept built on a mass budget.</p>
+  </div>
+
+  <section style="border-top:0">
+    <div class="projlist">
+
+      <a href="mise.html">
+        <img src="img/mise-m1.jpg" alt="Rendering of the Mise food priming station mounted in an International Space Station galley, showing a screen, speaker and barcode scanner beside a food warmer.">
+        <div>
+          <div class="tagrow"><span class="tag">ES 55</span><span class="tag">Design</span><span class="tag">Fall 2026</span></div>
+          <h2>Mise: a food priming device</h2>
+          <p>A quarter of ISS crew between 2000 and 2024 lost more than five percent of body mass in flight. The problem is not that there are too few calories aboard — it is that crews do not eat what they are given. Mise raises the perceived flavor of unchanged space food by priming expectation before the first bite, with no new mass and no change to the certified menu.</p>
+          <p>Five expert interviews, 24 pain points, 187 concepts narrowed to one, and a test plan that proves the idea before any hardware gets built.</p>
+          <span class="go">Read the project →</span>
+        </div>
+      </a>
+
+      <a href="wpt.html">
+        <img src="img/wpt-hw.jpg" alt="Annotated photograph of the wireless power transfer hardware: receiver circuit, two inductor coils, transmitter circuitry and the two-Arduino control system on breadboards.">
+        <div>
+          <div class="tagrow"><span class="tag">ECE 155</span><span class="tag">Hardware</span><span class="tag">Fall 2026</span></div>
+          <h2>Where coils won't foil</h2>
+          <p>In an inductive system the voltage at the receiver depends on how well the two coils couple, and coupling changes as they move. A fixed transmitter command cannot compensate for that; a feedback controller can.</p>
+          <p>A resonant wireless power platform with a buck converter actuator and a discrete PI controller split across two Arduinos — plus an honest account of what the measurements establish and what they don't.</p>
+          <span class="go">Read the project →</span>
+        </div>
+      </a>
+
+      <a href="sequesat.html">
+        <img src="img/seq-cad.jpg" alt="CAD rendering of the SequeSat CubeSat, labeled with an X-band patch antenna, an omnidirectional antenna and fold-out solar arrays.">
+        <div>
+          <div class="tagrow"><span class="tag">ESE 160</span><span class="tag">Mission design</span><span class="tag">Spring 2026</span></div>
+          <h2>SequeSat: autonomous biological monitoring CubeSat</h2>
+          <p>EcAMSat and BioSentinel proved microbes can be kept alive and measured in space, but neither provided continuous genetic monitoring. SequeSat cultures <em>E. coli</em> in orbit and sequences them with no human in the loop.</p>
+          <p>Includes the dual-zone thermal architecture resolving a 37 °C biology chamber against a 24 °C sequencer inside one 6U bus, and an X-band link budget closing at 14.9 dB margin.</p>
+          <span class="go">Read the project →</span>
+        </div>
+      </a>
+
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footlinks">
+      <a href="mailto:sophiakhan@college.harvard.edu">sophiakhan@college.harvard.edu</a>
+      <a href="resume.html">Resume</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <p class="footnote">© 2026 Sophia Khan · Cambridge, Massachusetts</p>
+  </div>
+</footer>
+
+</body>
+</html>
