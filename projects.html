@@ -191,8 +191,54 @@
       </dl>
     </div>
     <div class="prose">
-      <p>SequeSat integrates microbial culture, fluorescence imaging and nanopore DNA sequencing into a single 6U CubeSat for autonomous biological monitoring in low Earth orbit. My partner and I co-developed the mission concept and co-authored the subsystem analyses along with the mass, power and data budgets that had to close inside 6U and 10 kg for a six-month mission.</p>
+      <p>Understanding how microgravity and radiation affect living organisms remains a key challenge in space exploration. Previous missions such as EcAMSat and BioSentinel demonstrated the ability to sustain microbial life and perform autonomous biological measurements in space, but neither provided continuous high-resolution genetic monitoring. SequeSat is a 6U CubeSat capable of monitoring microbial genetic and phenotypic changes in low Earth orbit without any human intervention.</p>
       <p>It is the project where the two halves of my interests first met: the payload is biology, but whether the mission is possible at all is a question about power, thermal margin and downlink bandwidth.</p>
+    </div>
+
+    <figure class="fig contain" style="margin-top:30px">
+      <img src="img/seq-dataflow.jpg" alt="Block diagram of SequeSat's data flow: biological payload, sensing and sequencing, and onboard computing blocks feeding a telecommunications block that links by downlink and uplink to a ground station.">
+      <figcaption><strong>Figure 1 — Schematic of data flow throughout the satellite.</strong></figcaption>
+    </figure>
+
+    <div class="prose" style="margin-top:22px">
+      <p>Figure 1 describes how the flow of information and data will be sent throughout the necessary subsystems in order to achieve our scientific objectives. First, the biological payload takes care of maintaining the life of the microbes in space. At the desired times of overpass — an estimated four to six passes per day over the ground station at an ISS-level orbit — we collect two points of data: one being biological sequencing, the other a boolean datapoint to let us know if the microbes are fluorescing or not. The data is processed and compressed on board and then downlinked on each overpass. This method gives us a rough timescale for mutation and handles large amounts of data.</p>
+    </div>
+
+    <figure class="fig contain" style="margin-top:30px">
+      <img src="img/seq-cad.jpg" alt="CAD rendering of the SequeSat CubeSat, labeled with an X-band patch antenna, an omnidirectional antenna and fold-out solar arrays.">
+      <figcaption><strong>Figure 2 — CAD of the structural design of the system.</strong></figcaption>
+    </figure>
+
+    <div class="prose" style="margin-top:22px">
+      <p>Figure 2 displays a low-fidelity model of what we predict the SequeSat will look like. We incorporate fold-out solar arrays on the side, with the X-band antenna extending and an omnidirectional one.</p>
+    </div>
+
+    <figure class="fig contain" style="margin-top:30px">
+      <img src="img/seq-logic.jpg" alt="Logic diagram with two branches: fluorescence on leads to construct intact and sequence match; fluorescence off leads to construct disrupted and sequence deviation. The bottom row is boxed as the predicted sequencing outcome.">
+      <figcaption><strong>Figure 3 — Validation logic.</strong> The above schematic outlines the logic that predicates whether the system is accurately able to sequence the genetic information properly by employing a well-tested metric in space (fluorescence) as a quality check on the sequenced data. If the sequenced data in the system is accurate and reliable, the logic diagram must also be true. If not, the system fails.</figcaption>
+    </figure>
+
+    <div class="prose" style="margin-top:22px">
+      <p>Because we genetically modify the organisms to fluoresce, we know what genetic sequence should be present in the DNA when the microbes are glowing, because they are still holding on to the backbone and have not rejected it. Thus we can use the on/off switches as a way to compare if the DNA being sequenced is accurate to what the desired sequence should be. Vice versa, if the microbes are not fluorescing, we infer that we should see some mutation or discrepancy.</p>
+    </div>
+
+    <figure class="fig contain" style="margin-top:30px">
+      <img src="img/seq-chip.jpg" alt="Cross-section diagram of the microfluidic chip: inlets and outlets at the top, apical and basal flow channels either side of a membrane carrying E. coli, enclosed in clear silicone encapsulation.">
+      <figcaption><strong>Figure 4 — Diagram of the microfluidic chip platform.</strong> Inlets connecting various regions of flow above and below the membrane were created and the outlets allow for the extraction of waste and recycling of media.</figcaption>
+    </figure>
+
+    <div class="prose" style="margin-top:22px">
+      <p>Each microfluidic card contains a growth chamber holding a minimum of 1 to a maximum of 5 µL of volume, attached to a nutrient reservoir and a waste chamber. The lower bound ensures sufficient cell density for reliable optical detection. The upper limit comes from shear stress on the <em>E. coli</em>: at flow rates above 1 µL/min in channels of this geometry, shear stresses can exceed 0.1 Pa, which is known to affect bacterial morphology and gene expression. Gas exchange of oxygen and carbon dioxide is managed through a gas-permeable membrane within the chip itself.</p>
+      <p class="small">SequeSat was a two-person project. Figures created with my partner, Jade.</p>
+
+      <h3>Thermal: two temperatures in one 6U bus</h3>
+      <p>EcAMSat maintained <em>E. coli</em> at 37 °C in a 6U CubeSat. The Oxford Nanopore MinION is designed to sequence at 18–25 °C. SequeSat needs both, which is a 14 °C conflict inside a bus the size of a shoebox — and unlike previous missions, that conflict is crucial to the experiment rather than incidental to it.</p>
+      <p>The solution is a dual-zone thermal architecture with closed-loop heater control. Zone 1 holds the biology, the <em>E. coli</em> in their microfluidic cards, maintained at 37 °C by a Kapton heater chosen for its stability in vacuum, UV and radiation across a large temperature range. Zone 2 holds the MinION, passively regulated near 24 °C — close enough to 37 °C to limit the gradient, with enough room left in case of overheating — rejecting heat to space through second-surface silvered FEP tape. Between them sits a G10 spacer at roughly 0.3 W/m·K, low enough that heat stays localized instead of spreading. Required heater power works out to about 0.5 W, or 2.16 kWh across the six-month mission, with about 0.42 W leaking between the two compartments.</p>
+
+      <h3>Telecommunications: closing the link</h3>
+      <p>At 400 km and 51.6° inclination the orbital period is 92.4 minutes, which gives four to six ground passes per day and roughly 30 to 60 minutes of total contact time. Daily data volume runs 10–60 MB, dominated by sequencing. Pushing 60 MB through 3000 seconds of contact requires about 160 kbps, and that number is what drove the choice of X-band over a UHF system.</p>
+      <p>Working the budget: free-space path loss of 176.9 dB at a 2000 km slant range, received power of −126.9 dBW, and an actual E<sub>b</sub>/N<sub>o</sub> of 24.9 dB against a 10 dB requirement — a link margin of <strong>14.9 dB</strong>. That margin is the reassurance against atmospheric attenuation, antenna misalignment and hardware inefficiencies.</p>
+      <p class="small">I worked on ADCS, orbit, thermal requirements, telecommunications and the mission timeline. The mass, power and volume budgets were updated jointly as each subsystem section was written.</p>
     </div>
   </article>
 
@@ -203,7 +249,6 @@
   <div class="wrap">
     <div class="footlinks">
       <a href="mailto:sophiakhan@college.harvard.edu">sophiakhan@college.harvard.edu</a>
-      <a href="https://github.com/sophiamiakhan">GitHub</a>
       <a href="resume.html">Resume</a>
       <a href="contact.html">Contact</a>
     </div>
