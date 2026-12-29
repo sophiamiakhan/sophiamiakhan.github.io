@@ -4,11 +4,39 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sophia Khan — Engineering Portfolio</title>
-<meta name="claude:search" content="Engineering portfolio of Sophia Khan, an electrical and computer engineering student at Harvard College. It covers metabolic engineering of Yarrowia lipolytica for space life support, a wireless power transfer control project, a human spaceflight food design project, circuits coursework, and Air Force ROTC facilities leadership. A multi-page personal site with a navy and gold palette, serif headings, and captioned project figures.">
+<meta name="claude:search" content="Home page of Sophia Khan's engineering portfolio. She is an electrical engineering student at Harvard College, a researcher in the Church Lab and an Air Force ROTC cadet officer. A single-screen landing page with her name, a short introduction, a portrait, links to projects, resume and contact, and three focus areas: space life support, circuits and control, and human spaceflight design.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
+<style>
+  html,body{height:100%}
+  body{display:flex;flex-direction:column}
+  main{flex:1;display:flex;align-items:center;padding:18px 0}
+  main > .wrap{width:100%}
+  .landing{display:grid;grid-template-columns:1fr 1fr;gap:46px;align-items:center}
+  .landing h1{font-size:clamp(2.6rem,6vw,4rem);line-height:.98;letter-spacing:-.02em;margin-bottom:18px}
+  .landing h1 span{display:block;color:var(--accent)}
+  .tagline{font-size:clamp(1.1rem,2.1vw,1.4rem);line-height:1.4;font-weight:500;margin:0 0 16px;max-width:22ch}
+  .landing .intro{color:var(--muted);font-size:1rem;line-height:1.6;max-width:46ch;margin:0}
+  .landing .hero-actions{margin-top:22px}
+  .landing img{width:100%;max-width:540px;aspect-ratio:3/2;object-fit:cover;
+    border:1px solid var(--line);border-radius:3px;margin-left:auto}
+  .focusrow{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;
+    margin-top:30px;padding-top:20px;border-top:1px solid var(--line)}
+  .focusrow a{text-decoration:none;display:flex;gap:11px;align-items:baseline}
+  .focusrow .n{font-family:var(--mono);font-size:.74rem;color:var(--accent);letter-spacing:.1em}
+  .focusrow .t{font-size:.95rem;font-weight:600;line-height:1.3}
+  .focusrow a:hover .t{color:var(--accent)}
+  footer{padding:16px 0}
+  footer .footnote{margin:0}
+  @media (max-width:860px){
+    main{align-items:flex-start}
+    .landing{grid-template-columns:1fr;gap:28px}
+    .landing img{max-width:100%;margin:0}
+    .focusrow{grid-template-columns:1fr;gap:12px;margin-top:30px}
+  }
+</style>
 </head>
 <body>
 
@@ -31,108 +59,34 @@
 </header>
 
 <main>
-
-<div class="wrap">
-  <section class="hero">
-    <div>
-      <p class="eyebrow">Electrical &amp; Computer Engineering · Harvard College</p>
-      <h1>Engineering the systems that keep people alive far from Earth.</h1>
-      <p class="lede">I am an S.B. candidate in electrical engineering at Harvard, a researcher in the Church Lab at the Wyss Institute, and a cadet officer in Air Force ROTC Detachment 365. My work runs from metabolic pathways in yeast to feedback control on a breadboard — all of it pointed at long-duration spaceflight.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="projects.html">View projects</a>
-        <a class="btn" href="research.html">Research</a>
-        <a class="btn" href="resume.html">Resume</a>
-      </div>
-    </div>
-    <figure class="fig portrait">
-      <img src="img/headshot.jpg" alt="Portrait of Sophia Khan outdoors in a dark coat and striped shirt, with a bridge over a river behind her.">
-    </figure>
-  </section>
-</div>
-
-<div class="wrap">
-  <section>
-    <div class="focus">
-      <div class="focus-item">
-        <span class="num">01</span>
-        <h3>Metabolic engineering</h3>
-        <p>Engineering <em>Yarrowia lipolytica</em> to biosynthesize nutrients that packaged space food cannot carry for three years. Golden Gate assembly, plasmid design, mass spec verification.</p>
-      </div>
-      <div class="focus-item">
-        <span class="num">02</span>
-        <h3>Circuits &amp; control</h3>
-        <p>Analog front ends, switching converters and discrete PI control. LTspice simulation through breadboard hardware, oscilloscope in hand.</p>
-      </div>
-      <div class="focus-item">
-        <span class="num">03</span>
-        <h3>Human spaceflight design</h3>
-        <p>Needs finding with flight surgeons, food scientists and astronauts, carried through concept screening to a device specification.</p>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="sectionhead">
-      <h2>Selected work</h2>
-      <p class="lede">Three projects that show the range: a design project grounded in interviews, a hardware control system, and a wet-lab engineering result.</p>
-    </div>
-    <div class="cards">
-
-      <article class="card">
-        <img src="img/mise-m1.jpg" alt="Rendering of the Mise food priming station mounted in an International Space Station galley, showing a screen, speaker and barcode scanner beside a food warmer.">
-        <div class="card-body">
-          <div class="tagrow"><span class="tag">ES 55</span><span class="tag">Design</span><span class="tag">Fall 2026</span></div>
-          <h3>Mise: a food priming device</h3>
-          <p>Astronauts underconsume. Mise raises the perceived flavor of unchanged space food by priming expectation before the first bite — no new mass, no change to the certified menu.</p>
-          <a class="card-link" href="mise.html">Read the project →</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <img src="img/wpt-hw.jpg" alt="Annotated photograph of the wireless power transfer hardware: receiver circuit, two inductor coils, transmitter circuitry and the two-Arduino control system on breadboards.">
-        <div class="card-body">
-          <div class="tagrow"><span class="tag">ECE 155</span><span class="tag">Hardware</span><span class="tag">Fall 2026</span></div>
-          <h3>Where coils won't foil</h3>
-          <p>A resonant wireless power system with a buck converter actuator and a discrete PI controller that holds output voltage as the coils move apart.</p>
-          <a class="card-link" href="wpt.html">Read the project →</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <img src="img/massspec.jpg" alt="Three stacked mass spectrometry traces showing a peak at the same retention time for engineered yeast and pure vitamin C, and no peak for wild type.">
-        <div class="card-body">
-          <div class="tagrow"><span class="tag">Church Lab</span><span class="tag">Synthetic biology</span><span class="tag">Summer 2026</span></div>
-          <h3>Vitamin C in <em>Y. lipolytica</em></h3>
-          <p>Three heterologous genes, a promoter library and a Golden Gate assembly — ending in a mass spec trace that matches pure ascorbic acid.</p>
-          <a class="card-link" href="research.html">Read the research →</a>
-        </div>
-      </article>
-
-    </div>
-  </section>
-</div>
-
-<div class="band">
   <div class="wrap">
-    <section style="border-top:0">
-      <p class="eyebrow">Detachment 365 · 365th Cadet Wing</p>
-      <h2 style="max-width:20ch">Cadet Captain, Supplies &amp; Facilities Officer</h2>
-      <p class="lede" style="margin-top:16px">Since May 2026 I have led the redesign of the Hangar, the detachment's common space, coordinating between cadre and cadets on what stays, what goes, and what the room needs to work.</p>
-      <p><a href="rotc.html">See the before and after →</a></p>
-    </section>
-  </div>
-</div>
 
+    <div class="landing">
+      <div>
+        <h1>Sophia<span>Khan.</span></h1>
+        <p class="tagline">Electrical engineering, bioengineering, and space systems.</p>
+        <p class="intro">I am an electrical engineer at Harvard College interested in life support systems for long-duration spaceflight, from metabolic engineering in the Church Lab to the circuits and control systems that keep hardware stable. I am also a cadet officer in Air Force ROTC.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="projects.html">View projects</a>
+          <a class="btn" href="resume.html">Resume</a>
+          <a class="btn" href="contact.html">Contact</a>
+        </div>
+      </div>
+      <img src="img/headshot.jpg" alt="Portrait of Sophia Khan outdoors in a dark coat and striped shirt, with a bridge over a river behind her.">
+    </div>
+
+    <nav class="focusrow" aria-label="Focus areas">
+      <a href="research.html"><span class="n">01</span><span class="t">Space life support</span></a>
+      <a href="coursework.html"><span class="n">02</span><span class="t">Circuits &amp; control</span></a>
+      <a href="mise.html"><span class="n">03</span><span class="t">Human spaceflight design</span></a>
+    </nav>
+
+  </div>
 </main>
 
 <footer>
   <div class="wrap">
-    <div class="footlinks">
-      <a href="mailto:sophiakhan@college.harvard.edu">sophiakhan@college.harvard.edu</a>
-      <a href="resume.html">Resume</a>
-      <a href="contact.html">Contact</a>
-    </div>
-    <p class="footnote">© 2026 Sophia Khan · Cambridge, Massachusetts</p>
+    <p class="footnote">© 2026 Sophia Khan · Electrical Engineering student at Harvard College · <a href="mailto:sophiakhan@college.harvard.edu">sophiakhan@college.harvard.edu</a></p>
   </div>
 </footer>
 
