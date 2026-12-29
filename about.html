@@ -4,11 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>About — Sophia Khan</title>
-<meta name="claude:search" content="About page for Sophia Khan, an electrical engineering student at Harvard College and Air Force ROTC cadet officer. It describes her path from bioengineering into electrical engineering, research in the Church Lab and at the Berlin Institute of Health, her technical skills, and her interest in the space industry. Plain biography page with a photograph and a skills table.">
+<meta name="claude:search" content="About page for Sophia Khan, an electrical engineering student at Harvard College and Air Force ROTC cadet. It describes how she came into electrical engineering from bioengineering, her plan to commission into the Space Force, and her life outside academics — skiing in Colorado, twelve years of horseback riding, piano, running the Cambridge Half Marathon and pottery — with photographs and short videos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/site.css">
+<style>
+  .life{display:grid;gap:44px;max-width:680px}
+  .life figure{margin:0}
+  .life img,.life video{width:100%;border:1px solid var(--line);border-radius:3px;background:var(--surface);display:block}
+  .life figure.narrow img{max-width:430px}
+  .life .pairmedia{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+  .life figcaption{font-size:.92rem;line-height:1.6;color:var(--muted);margin-top:12px;padding-left:13px;border-left:2px solid var(--accent)}
+  .life figcaption strong{color:var(--ink);font-weight:600}
+  @media (max-width:560px){.life .pairmedia{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 
@@ -36,50 +46,53 @@
   <div class="pagehead">
     <p class="eyebrow">About</p>
     <h1>A little about me</h1>
-    <p class="lede">I am studying electrical engineering at Harvard College, where I work on the hardware and the biology of keeping a crew healthy on a mission that cannot be resupplied.</p>
+    <p class="lede">I am studying electrical engineering at Harvard College, where I have been exploring the intersection of bioengineering, space systems, human systems, and electrical engineering. Outside of academics, I am the oldest of four, and as a military child I grew up between McLean, Virginia and Colorado Springs, Colorado.</p>
   </div>
 
+  <section style="border-top:0">
+    <div class="prose" style="margin-top:0">
+      <p>I came into electrical engineering with a bioengineering perspective. Some of my first research opportunities were wet-lab work at the Berlin Institute of Health and in the Church Lab at the Wyss Institute. Both projects were fundamentally bioengineering, but what drew me in was the space component of the Church Lab work. Building the biology is only half of a life support system; the other half is the hardware that senses it, powers it and keeps it stable. Through my classes I have built the fundamentals of engineering design, circuit design, and systems and control.</p>
+      <p>I am a cadet in the Air Force ROTC Detachment 365, which takes up a large part of my week. After graduation I will commission into the Space Force and serve at least four years as an officer. Longer term, I would welcome the chance to work in the space industry, in engineering and eventually engineering management, on the systems that make long-duration missions survivable.</p>
+      <p>I also speak fluent German, which is how I ended up spending a summer doing tissue engineering in Berlin.</p>
+    </div>
+  </section>
+
   <section>
-    <div class="figrow c2" style="margin-top:0;align-items:start">
-      <div class="prose">
-        <p>I came into engineering through biology. My first research was wet-lab work — 3D bioprinting at the Berlin Institute of Health, a gene-network model in R before that — and I spent the summer of 2026 in the Church Lab at the Wyss Institute engineering a vitamin C pathway into <em>Yarrowia lipolytica</em>, a yeast that could grow on waste streams aboard a spacecraft.</p>
-        <p>That project is what moved me toward electrical engineering. Building the biology was only half of a life support system; the other half is the hardware that senses it, powers it and keeps it stable. I am now taking circuits, systems and control, and engineering design, and I find I like the places where the two halves meet — a sensor that has to read a culture, a display that has to survive a galley, a control loop that has to hold a setpoint while the world moves around it.</p>
-        <p>Outside of coursework I am a cadet officer in Air Force ROTC Detachment 365, which draws cadets from Harvard and MIT. I hold a four-year Type 1 scholarship and serve as the detachment's Supplies and Facilities Officer, which this year has meant leading the redesign of our common space from a storage problem into a room cadets actually want to be in.</p>
-        <p>I grew up between McLean, Virginia and Colorado Springs, Colorado. I speak fluent German, which is how I ended up doing a summer of tissue engineering in Berlin. Long term I want to work in the space industry, in engineering and eventually engineering management, on the systems that make long-duration missions survivable.</p>
-      </div>
-      <figure class="fig">
-        <img src="img/rotc-ft.jpg" alt="Three cadets in camouflage uniforms standing together under an open-sided structure at field training.">
-        <figcaption>Field training, summer 2026.</figcaption>
+    <div class="sectionhead">
+      <h2>Outside of academics</h2>
+    </div>
+
+    <div class="life">
+
+      <figure>
+        <img src="img/life-ski.jpg" alt="Sophia standing on skis on a groomed run at Keystone, with a forested mountain face and blue sky behind her.">
+        <figcaption><strong>Skiing.</strong> Here I am skiing in Keystone. While my family and I lived in Colorado Springs, we would often make day trips to the mountains where I learned how to ski at an advanced level.</figcaption>
       </figure>
-    </div>
-  </section>
 
-  <section>
-    <div class="sectionhead"><h2>Education</h2></div>
-    <div class="entry">
-      <div class="entry-head">
-        <h3>Harvard University</h3>
-        <span class="when">Expected May 2028</span>
-      </div>
-      <p class="where">S.B. Candidate, Electrical Engineering · Cambridge, MA · GPA 3.733 / 4.00</p>
-      <ul>
-        <li>Coursework in progress: Circuits, Devices and Transduction; Systems and Control; Fundamentals of Engineering Design.</li>
-        <li>Completed: Linear Algebra and Differential Equations; Electromagnetism; Space Science and Engineering.</li>
-      </ul>
-    </div>
-  </section>
+      <figure>
+        <div class="pairmedia">
+          <img src="img/life-horse.jpg" alt="Sophia mounted on a bay horse in English tack on a wooded trail, wearing a riding helmet.">
+          <video src="img/life-horse-video.mp4" poster="img/life-horse-video-poster.jpg" controls playsinline preload="none" aria-label="Short clip filmed from horseback riding through an open green field."></video>
+        </div>
+        <figcaption><strong>Horseback riding.</strong> I grew up learning to ride horses primarily through lessons. I have been riding for over 12 years now and have a strong understanding of horsemanship and equestrian riding. I love sitting on the back of a horse and galloping in the fields of Germany or going on a calm trail ride in Colorado.</figcaption>
+      </figure>
 
-  <section>
-    <div class="sectionhead"><h2>Skills</h2></div>
-    <dl class="skills">
-      <div><dt>Programming</dt><dd>Python, MATLAB, R</dd></div>
-      <div><dt>Simulation &amp; CAD</dt><dd>LTspice, COMSOL Multiphysics, Onshape</dd></div>
-      <div><dt>Bench</dt><dd>Oscilloscope, function generator, LCR meter, bench supply</dd></div>
-      <div><dt>Research tools</dt><dd>Benchling, primer and plasmid design</dd></div>
-      <div><dt>Molecular</dt><dd>PCR, Golden Gate assembly, Gibson/HiFi assembly</dd></div>
-      <div><dt>Also</dt><dd>Bacterial transformation, gel electrophoresis</dd></div>
-      <div><dt>Languages</dt><dd>English (native), German (fluent)</dd></div>
-    </dl>
+      <figure>
+        <video src="img/life-piano.mp4" poster="img/life-piano-poster.jpg" controls playsinline preload="none" aria-label="Short clip of Sophia playing a grand piano, filmed from behind."></video>
+        <figcaption><strong>Piano.</strong> I started taking lessons at age 6, but since college I have mainly been teaching myself songs I would like to learn. I often play piano between study sessions, as I find that it helps calm me down and reduce my stress.</figcaption>
+      </figure>
+
+      <figure class="narrow">
+        <img src="img/life-run.jpg" alt="Sophia and a friend wearing Cambridge Half Marathon finisher medals in a crowd after the race.">
+        <figcaption><strong>Running.</strong> On November 1, 2026 I ran the Cambridge Half Marathon. I trained through the fall on my personal theory that the limit was mental rather than physical. I finished without stopping once in about 2 hours.</figcaption>
+      </figure>
+
+      <figure>
+        <img src="img/life-pottery.jpg" alt="Two unglazed thrown stoneware mugs drying on a plaster wedging table in a pottery studio.">
+        <figcaption><strong>Pottery.</strong> This past summer while working in the Church Lab I took a pottery class and learned the basics. I created over 20 pieces; here are two of my favorites.</figcaption>
+      </figure>
+
+    </div>
   </section>
 
 </div>
@@ -89,7 +102,6 @@
   <div class="wrap">
     <div class="footlinks">
       <a href="mailto:sophiakhan@college.harvard.edu">sophiakhan@college.harvard.edu</a>
-      <a href="https://github.com/sophiamiakhan">GitHub</a>
       <a href="resume.html">Resume</a>
       <a href="contact.html">Contact</a>
     </div>
