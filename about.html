@@ -13,7 +13,8 @@
   .life{display:grid;gap:44px;max-width:680px}
   .life figure{margin:0}
   .life img,.life video{width:100%;border:1px solid var(--line);border-radius:3px;background:var(--surface);display:block}
-  .life figure.narrow img{max-width:430px}
+  .life figure.narrow img,.life figure.narrow video{max-width:400px}
+  .life .pairmedia img,.life .pairmedia video{max-height:470px;object-fit:cover;width:100%}
   .life .pairmedia{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
   .life figcaption{font-size:.92rem;line-height:1.6;color:var(--muted);margin-top:12px;padding-left:13px;border-left:2px solid var(--accent)}
   .life figcaption strong{color:var(--ink);font-weight:600}
@@ -77,7 +78,7 @@
         <figcaption><strong>Horseback riding.</strong> I grew up learning to ride horses primarily through lessons. I have been riding for over 12 years now and have a strong understanding of horsemanship and equestrian riding. I love sitting on the back of a horse and galloping in the fields of Germany or going on a calm trail ride in Colorado.</figcaption>
       </figure>
 
-      <figure>
+      <figure class="narrow">
         <video src="img/life-piano.mp4" poster="img/life-piano-poster.jpg" controls playsinline preload="none" aria-label="Short clip of Sophia playing a grand piano, filmed from behind."></video>
         <figcaption><strong>Piano.</strong> I started taking lessons at age 6, but since college I have mainly been teaching myself songs I would like to learn. I often play piano between study sessions, as I find that it helps calm me down and reduce my stress.</figcaption>
       </figure>
